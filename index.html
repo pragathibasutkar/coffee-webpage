@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Coffetto</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="page-wrapper">
+    <div class="header">
+        <div class="logo">Coffetto</div>
+        <div class="menu">
+           <a href="index.html" class="page-link">Home</a>
+           <a href="#" class="page-link">About Us</a>
+           <a href="catalog.html" class="page-link">Catalog</a>
+           <a href="#" class="page-link">For Clients</a>
+           <a href="#" class="page-link">Blog</a>
+         </div>
+
+        <div class="buttons">
+            <a href="#" class="login">Login</a>
+            <a href="#" class="signup">Sign Up</a>
+        </div>
+    </div>
+
+    <div class="main">
+    <div class="right">
+        <p class="small-text">EXCEPTIONAL QUALITY</p>
+        <h1>Coffee is not just a drink</h1>
+        <p class="description">
+            Our mission is to provide sustainably sourced, hand-picked quality coffee.
+            Great coffee is our passion and we want to share it with you.
+        </p>
+        <a href="catalog.html" class="catalog-button page-link">Open the catalog</a>
+    </div>
+    </div>
+
+    <div class="products">
+
+        <div class="product">
+    <div class="image-wrapper">
+        <img src="https://javamomma.com/cdn/shop/files/colombian-dark-roastcoffee-858974_1280x.jpg?v=1715582711" alt="coffee bag">
+        <div class="steam-container"></div>
+    </div>
+    <p>Colombia Dark Roast</p>
+</div>
+
+<div class="product">
+    <div class="image-wrapper">
+        <img src="https://www.nescafe.com/gb/sites/default/files/2023-08/long-black-coffee-what-is-it-1066x970.jpg" alt="coffee bag">
+        <div class="steam-container"></div>
+    </div>
+    <p>Swiss Water Decaf</p>
+</div>
+
+<div class="product">
+    <div class="image-wrapper">
+        <img src="https://cdn.shopify.com/s/files/1/0484/7475/1135/files/Espresso-shot.webp?v=1747513175" alt="coffee bag">
+        <div class="steam-container"></div>
+    </div>
+    <p>French Roast</p>
+</div>
+</div>
+
+<script>
+    const products = document.querySelectorAll(".product");
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = "1";
+                    entry.target.style.transform = "translateY(0)";
+                    entry.target.style.transitionDelay = `${index * 0.15}s`;
+                }
+            });
+        },
+        {
+            threshold: 0.3
+        }
+    );
+
+    products.forEach(product => observer.observe(product));
+</script>
+
+<script>
+    const steamContainers = document.querySelectorAll(".steam-container");
+
+    steamContainers.forEach(container => {
+        setInterval(() => {
+            const steam = document.createElement("span");
+            steam.classList.add("steam");
+
+            steam.style.left = Math.random() * 100 + "%";
+            steam.style.animationDuration = 3 + Math.random() * 2 + "s";
+
+            container.appendChild(steam);
+
+            setTimeout(() => {
+                steam.remove();
+            }, 5000);
+        }, 700);
+    });
+</script>
+    </div>
+
+    <div class="page-transition"></div>
+    <script>
+    const transition = document.querySelector(".page-transition");
+    const links = document.querySelectorAll(".page-link");
+
+    links.forEach(link => {
+        link.addEventListener("click", function (e) {
+            e.preventDefault();
+            const target = this.href;
+
+            transition.classList.add("active");
+
+            setTimeout(() => {
+                window.location.href = target;
+            }, 800); // match CSS duration
+        });
+    });
+    </script> 
+
+    <footer>
+        <p> Sip, savour, and seize the day!! </p>
+    </footer>
+
+</body>
+</html>

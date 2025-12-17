@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Hero Banner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #f5e6d3 0%, #d4a373 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Banner Container */
+        .banner-container {
+            max-width: 1200px;
+            width: 100%;
+            background: linear-gradient(135deg, #e8c9a8 0%, #d9b89a 100%);
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15), 
+                        0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            animation: fadeInSlide 1s ease-out;
+        }
+
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Flex Layout */
+        .banner-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 60px 80px;
+            gap: 60px;
+        }
+
+        /* Left Side - Text Content */
+        .text-content {
+            flex: 0.8;
+            animation: fadeInLeft 1.2s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .heading {
+            font-family: 'Georgia', serif;
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #2c1810;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .subtext {
+            font-family: 'Brush Script MT', cursive;
+            font-size: 2.5rem;
+            color: #5d4037;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        /* ============================================
+           RIGHT SIDE - IMAGE INTEGRATION
+           ============================================ */
+        
+        .image-content {
+            flex: 1.2;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+            animation: fadeInRight 1.2s ease-out 0.5s both;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Coffee Image Container - Blended with background */
+        .coffee-image-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Main Coffee Image - Seamlessly integrated */
+        .coffee-img {
+            width: 100%;
+            height: auto;
+            max-width: 480px;
+            object-fit: contain;
+            filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.25))
+                    drop-shadow(0 5px 15px rgba(0, 0, 0, 0.15));
+            border-radius: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .coffee-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Soft glow behind image for depth */
+        .coffee-image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 120%;
+            height: 120%;
+            background: radial-gradient(circle, 
+                rgba(139, 98, 57, 0.15) 0%, 
+                transparent 70%);
+            border-radius: 50%;
+            filter: blur(30px);
+            z-index: -1;
+        }
+
+        /* Soft shadow beneath image */
+        .image-shadow {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 250px;
+            height: 30px;
+            background: radial-gradient(ellipse, rgba(0, 0, 0, 0.25) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(15px);
+            z-index: -1;
+        }
+
+        /* Decorative coffee beans - scattered around image */
+        .decorative-beans {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .floating-bean {
+            position: absolute;
+            width: 18px;
+            height: 24px;
+            background: linear-gradient(135deg, #3e2723 0%, #5d4037 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .floating-bean::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 12px;
+            background: rgba(93, 64, 55, 0.6);
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 2px;
+        }
+
+        /* Position floating beans around the image */
+        .floating-bean:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            transform: rotate(-15deg);
+            animation-delay: 0s;
+        }
+
+        .floating-bean:nth-child(2) {
+            top: 30%;
+            right: 8%;
+            transform: rotate(25deg);
+            animation-delay: 0.5s;
+        }
+
+        .floating-bean:nth-child(3) {
+            bottom: 15%;
+            left: 10%;
+            transform: rotate(-30deg);
+            animation-delay: 1s;
+        }
+
+        .floating-bean:nth-child(4) {
+            bottom: 25%;
+            right: 5%;
+            transform: rotate(15deg);
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(var(--rotate, 0deg));
+            }
+            50% {
+                transform: translateY(-10px) rotate(var(--rotate, 0deg));
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .banner-content {
+                flex-direction: column;
+                text-align: center;
+                padding: 50px 40px;
+                gap: 40px;
+            }
+
+            .heading {
+                font-size: 2.5rem;
+            }
+
+            .subtext {
+                font-size: 2rem;
+            }
+
+            .coffee-image-wrapper {
+                max-width: 350px;
+            }
+
+            .coffee-img {
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .banner-content {
+                padding: 40px 30px;
+            }
+
+            .heading {
+                font-size: 2rem;
+            }
+
+            .subtext {
+                font-size: 1.5rem;
+            }
+
+            .coffee-image-wrapper {
+                max-width: 280px;
+            }
+
+            .coffee-img {
+                max-width: 250px;
+            }
+
+            .decorative-beans {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Banner Container -->
+    <div class="banner-container">
+        <div class="banner-content">
+            <!-- Left Side: Text Content -->
+            <div class="text-content">
+                <h1 class="heading">
+                    Discover<br>
+                    Unforgettable<br>
+                    Taste
+                </h1>
+                <p class="subtext">Let's try</p>
+            </div>
+
+            <!-- Right Side: Coffee Image Integration -->
+            <div class="image-content">
+                <div class="coffee-image-wrapper">
+                    <!-- Main Coffee Image -->
+                    <img src="https://thumbs.dreamstime.com/b/artistic-cappuccino-heart-shaped-latte-art-rustic-table-coffee-aesthetic-beverage-photography-captivating-image-302792465.jpg" 
+                         alt="Iced Coffee" 
+                         class="coffee-img">
+                    
+                    <!-- Soft shadow beneath -->
+                    <div class="image-shadow"></div>
+                    
+                    <!-- Decorative floating coffee beans -->
+                    <div class="decorative-beans">
+                        <div class="floating-bean" style="--rotate: -15deg;"></div>
+                        <div class="floating-bean" style="--rotate: 25deg;"></div>
+                        <div class="floating-bean" style="--rotate: -30deg;"></div>
+                        <div class="floating-bean" style="--rotate: 15deg;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
